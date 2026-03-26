@@ -3,15 +3,16 @@ public class HelloApp {
         if (args.length == 0) {
             System.out.println("Hello, World!");
         } else {
-            System.out.print("Hello ");
-            boolean first = true;
+            String result = "";
+            
             for (String name : args) {
-                if (!first) {
-                    System.out.print(", ");
-                }
-                System.out.print(name);
-                first = false;
+                result += name + ", ";
             }
+            
+            // Remove trailing comma and space
+            result = result.substring(0, result.length() - 2);
+            
+            System.out.println("Hello " + result);
         }
     }
 }
